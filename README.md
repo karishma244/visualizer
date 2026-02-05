@@ -134,7 +134,7 @@ This project was built to:
 Karishma Jethwani
 
 GitHub: https://github.com/karishma244  
-LinkedIn: (Add if you want)
+LinkedIn: https://www.linkedin.com/in/karishma-/
 
 ---
 

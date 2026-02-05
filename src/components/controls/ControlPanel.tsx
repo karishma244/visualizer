@@ -1,51 +1,52 @@
-import React, { useState, FormEvent } from 'react'
-import { useBSTStore } from '../../store/useBSTStore'
+import React, { useState } from "react";
+import type { FormEvent } from "react";
+import { useBSTStore } from "../../store/useBSTStore";
 
 export const ControlPanel: React.FC = () => {
-  const [input, setInput] = useState('')
+  const [input, setInput] = useState("");
 
   // Use fine-grained Zustand selectors to avoid unnecessary renders
   // and prevent accidental feedback loops.
-  const insertValue = useBSTStore((state) => state.insertValue)
-  const deleteValue = useBSTStore((state) => state.deleteValue)
-  const searchValue = useBSTStore((state) => state.searchValue)
-  const resetTree = useBSTStore((state) => state.resetTree)
-  const nextStep = useBSTStore((state) => state.nextStep)
-  const previousStep = useBSTStore((state) => state.previousStep)
-  const playAnimation = useBSTStore((state) => state.playAnimation)
-  const pauseAnimation = useBSTStore((state) => state.pauseAnimation)
-  const isPlaying = useBSTStore((state) => state.isPlaying)
-  const animationSpeed = useBSTStore((state) => state.animationSpeed)
-  const setAnimationSpeed = useBSTStore((state) => state.setAnimationSpeed)
-  const animationSteps = useBSTStore((state) => state.animationSteps)
-  const currentStepIndex = useBSTStore((state) => state.currentStepIndex)
-  const runInorder = useBSTStore((state) => state.runInorder)
-  const runPreorder = useBSTStore((state) => state.runPreorder)
-  const runPostorder = useBSTStore((state) => state.runPostorder)
-  const runLevelOrder = useBSTStore((state) => state.runLevelOrder)
-  const runFindMin = useBSTStore((state) => state.runFindMin)
-  const runFindMax = useBSTStore((state) => state.runFindMax)
-  const learningMode = useBSTStore((state) => state.learningMode)
-  const toggleLearningMode = useBSTStore((state) => state.toggleLearningMode)
+  const insertValue = useBSTStore((state) => state.insertValue);
+  const deleteValue = useBSTStore((state) => state.deleteValue);
+  const searchValue = useBSTStore((state) => state.searchValue);
+  const resetTree = useBSTStore((state) => state.resetTree);
+  const nextStep = useBSTStore((state) => state.nextStep);
+  const previousStep = useBSTStore((state) => state.previousStep);
+  const playAnimation = useBSTStore((state) => state.playAnimation);
+  const pauseAnimation = useBSTStore((state) => state.pauseAnimation);
+  const isPlaying = useBSTStore((state) => state.isPlaying);
+  const animationSpeed = useBSTStore((state) => state.animationSpeed);
+  const setAnimationSpeed = useBSTStore((state) => state.setAnimationSpeed);
+  const animationSteps = useBSTStore((state) => state.animationSteps);
+  const currentStepIndex = useBSTStore((state) => state.currentStepIndex);
+  const runInorder = useBSTStore((state) => state.runInorder);
+  const runPreorder = useBSTStore((state) => state.runPreorder);
+  const runPostorder = useBSTStore((state) => state.runPostorder);
+  const runLevelOrder = useBSTStore((state) => state.runLevelOrder);
+  const runFindMin = useBSTStore((state) => state.runFindMin);
+  const runFindMax = useBSTStore((state) => state.runFindMax);
+  const learningMode = useBSTStore((state) => state.learningMode);
+  const toggleLearningMode = useBSTStore((state) => state.toggleLearningMode);
 
-  const parsedValue = Number.parseInt(input, 10)
-  const isValidNumber = !Number.isNaN(parsedValue)
+  const parsedValue = Number.parseInt(input, 10);
+  const isValidNumber = !Number.isNaN(parsedValue);
 
-  const handleAction = (action: 'insert' | 'delete' | 'search') => {
-    if (!isValidNumber) return
-    if (action === 'insert') insertValue(parsedValue)
-    if (action === 'delete') deleteValue(parsedValue)
-    if (action === 'search') searchValue(parsedValue)
-  }
+  const handleAction = (action: "insert" | "delete" | "search") => {
+    if (!isValidNumber) return;
+    if (action === "insert") insertValue(parsedValue);
+    if (action === "delete") deleteValue(parsedValue);
+    if (action === "search") searchValue(parsedValue);
+  };
 
   const handleSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    handleAction('insert')
-  }
+    event.preventDefault();
+    handleAction("insert");
+  };
 
-  const hasSteps = animationSteps.length > 0
-  const atFirstStep = currentStepIndex <= 0
-  const atLastStep = currentStepIndex >= animationSteps.length - 1
+  const hasSteps = animationSteps.length > 0;
+  const atFirstStep = currentStepIndex <= 0;
+  const atLastStep = currentStepIndex >= animationSteps.length - 1;
 
   return (
     <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-900/60 p-4 shadow-sm ring-1 ring-slate-800">
@@ -71,7 +72,7 @@ export const ControlPanel: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => handleAction('delete')}
+            onClick={() => handleAction("delete")}
             disabled={!isValidNumber}
             className="flex-1 rounded-md bg-rose-600 px-3 py-2 text-sm font-medium text-white hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -79,7 +80,7 @@ export const ControlPanel: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => handleAction('search')}
+            onClick={() => handleAction("search")}
             disabled={!isValidNumber}
             className="flex-1 rounded-md bg-slate-700 px-3 py-2 text-sm font-medium text-slate-100 hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -166,7 +167,7 @@ export const ControlPanel: React.FC = () => {
             disabled={!hasSteps}
             className="flex-1 rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isPlaying ? 'Pause' : 'Play'}
+            {isPlaying ? "Pause" : "Play"}
           </button>
           <button
             type="button"
@@ -209,12 +210,12 @@ export const ControlPanel: React.FC = () => {
           type="button"
           onClick={toggleLearningMode}
           className={`ml-3 flex h-6 w-11 items-center rounded-full border border-slate-600 px-0.5 transition-colors ${
-            learningMode ? 'bg-primary-600' : 'bg-slate-800'
+            learningMode ? "bg-primary-600" : "bg-slate-800"
           }`}
         >
           <span
             className={`h-4 w-4 rounded-full bg-white shadow transition-transform ${
-              learningMode ? 'translate-x-5' : 'translate-x-0'
+              learningMode ? "translate-x-5" : "translate-x-0"
             }`}
           />
         </button>
@@ -228,6 +229,5 @@ export const ControlPanel: React.FC = () => {
         Reset Tree
       </button>
     </div>
-  )
-}
-
+  );
+};
